@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TransSoft Pro — Final Client User Manual</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 15mm 14mm 15mm 14mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      color: #1e293b;
+      line-height: 1.48;
+      font-size: 10pt;
+      margin: 0;
+    }
+    .cover {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      color: #ffffff;
+      padding: 32px 28px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+    .cover .badge {
+      display: inline-block;
+      background: #4f46e5;
+      color: #ffffff;
+      font-size: 8.5pt;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .cover h1 {
+      font-size: 23pt;
+      margin: 0 0 6px 0;
+      line-height: 1.2;
+    }
+    .cover p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 10.5pt;
+    }
+    .meta-strip {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,0.18);
+      font-size: 8.8pt;
+      color: #94a3b8;
+    }
+    h2 {
+      color: #0f172a;
+      font-size: 13.5pt;
+      border-bottom: 2px solid #4f46e5;
+      padding-bottom: 4px;
+      margin-top: 22px;
+      margin-bottom: 8px;
+      page-break-after: avoid;
+    }
+    h3 {
+      color: #1e293b;
+      font-size: 11pt;
+      margin-top: 12px;
+      margin-bottom: 5px;
+      page-break-after: avoid;
+    }
+    p { margin: 5px 0 9px 0; }
+    ul, ol { margin: 5px 0 10px 0; padding-left: 20px; }
+    li { margin-bottom: 4px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 14px 0;
+      font-size: 9pt;
+      page-break-inside: avoid;
+    }
+    th {
+      background: #f1f5f9;
+      color: #334155;
+      text-align: left;
+      padding: 6px 8px;
+      border: 1px solid #cbd5e1;
+      font-weight: 700;
+      font-size: 8.2pt;
+      text-transform: uppercase;
+    }
+    td {
+      padding: 6px 8px;
+      border: 1px solid #cbd5e1;
+      vertical-align: top;
+    }
+    .callout {
+      background: #eef2ff;
+      border-left: 4px solid #4f46e5;
+      padding: 9px 12px;
+      border-radius: 4px;
+      margin: 10px 0;
+      font-size: 9.4pt;
+      page-break-inside: avoid;
+    }
+    .formula {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 9px 12px;
+      border-radius: 6px;
+      font-family: Consolas, monospace;
+      font-size: 9pt;
+      margin: 8px 0 12px 0;
+      page-break-inside: avoid;
+    }
+    code {
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-family: Consolas, monospace;
+      font-size: 8.8pt;
+    }
+    .page-break { page-break-before: always; }
+    .footer-note {
+      margin-top: 24px;
+      padding-top: 10px;
+      border-top: 1px solid #cbd5e1;
+      font-size: 8.2pt;
+      color: #64748b;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cover">
+    <div class="badge">Final Client Operations Manual</div>
+    <h1>TransSoft Pro</h1>
+    <p>Smart Transport ERP, Billing &amp; P&amp;L</p>
+    <div class="meta-strip">
+      <span>Version 2.0 • Complete Step-by-Step Guide</span>
+      <span>Access URL: http://localhost:4000</span>
+      <span>Database: SQLite Local (tms.db)</span>
+    </div>
+  </div>
+
+  <h2>1. System Overview, User Roles &amp; Smart Alerts</h2>
+  <p>
+    <strong>TransSoft Pro</strong> is an end-to-end Transport Management System (TMS) built for fleet owners,
+    3PLs, C&amp;F agents, and enterprise dispatch teams across Cement, Steel, FMCG, and Pharma logistics.
+    It connects dispatch, Multi-Drop LRs, ULIP compliance, GST billing, double-entry accounting, and 4-way Profit &amp; Loss analytics.
+  </p>
+
+  <h3>1.1 User Roles &amp; Access Control</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:18%;">Role</th>
+        <th style="width:16%;">Default Login</th>
+        <th>Accessible Modules &amp; Permissions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>ADMIN</strong></td>
+        <td><code>admin / 1234</code></td>
+        <td>Full access to Dashboard, P&amp;L Analytics, Trips, Sale Book, Driver Khata, Ledger, Fleet &amp; Stock, ULIP Hub, Masters, CSV Import, and Backup.</td>
+      </tr>
+      <tr>
+        <td><strong>ACCOUNTANT</strong></td>
+        <td><code>accountant / 1234</code></td>
+        <td>Access to Dashboard, P&amp;L Analytics, Trips, Sale Book &amp; Billing, Driver Khata, Ledger &amp; Entrybook, Fleet, ULIP Hub, and Masters.</td>
+      </tr>
+      <tr>
+        <td><strong>DISPATCHER</strong></td>
+        <td><code>dispatcher / 1234</code></td>
+        <td>Operations-only view: Dashboard, Trip Book &amp; Dispatch, Driver Khata, Fleet &amp; Stock, ULIP Hub, and Masters. Financial P&amp;L, Sale Book, and Ledger are hidden.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>Switch roles anytime under <strong>Admin &amp; Backup → Active Role &amp; Permissions</strong>.</p>
+
+  <h3>1.2 Executive Dashboard &amp; Smart Alerts Center</h3>
+  <p>The <strong>Executive Dashboard</strong> displays live KPIs, top profitable routes, recent trips, and a clickable <strong>Smart Alerts Center</strong> monitoring:</p>
+  <ul>
+    <li><strong>Vehicle Docs:</strong> Expired or expiring within 30 days (RC, Fitness, Insurance, Permit, PUC, Road Tax).</li>
+    <li><strong>E-Way Bill &amp; Driver DL:</strong> Active trips with EWB expiring within 24 hours; Driver DLs expiring within 30 days.</li>
+    <li><strong>e-Challans &amp; Pending PODs:</strong> Unresolved traffic challans; Completed trips waiting 7+ days without POD.</li>
+    <li><strong>Overdue Bills, Loss Trips &amp; Low Stock:</strong> Clients past their Credit Days, negative-profit or low-mileage trips (<code>&lt; 2.5 KM/L</code>), and low tyre inventory.</li>
+  </ul>
+
+  <h2>2. Step 1 — Initial Setup (Master Directories)</h2>
+  <p>Before booking trips, set up your master records under <strong>Master Directories</strong>:</p>
+  <ol>
+    <li><strong>Vehicles:</strong> Add <code>OWN FLEET</code> trucks or hired <code>MARKET</code> trucks (linked to a Transporter), with Vehicle Type, Capacity (MT), and Odometer KM.</li>
+    <li><strong>Clients / Parties:</strong> Add corporate billing parties with City, GSTIN, Contact, and Credit Days.</li>
+    <li><strong>Drivers:</strong> Add driver name, mobile, License No, and Fixed Trip Allowance (shows <code>Verified ✓</code> once verified via Sarathi).</li>
+    <li><strong>Transporters:</strong> Add market vehicle owners / brokers for hired truck settlements.</li>
+  </ol>
+  <div class="callout">
+    <strong>Bulk CSV Import:</strong> Export existing Vehicles, Clients, or Drivers from Excel as CSV and paste them into <strong>Admin &amp; Backup → Bulk CSV Importer</strong> to load records in bulk.
+  </div>
+
+  <div class="page-break"></div>
+
+  <h2>3. Step 2 — Daily Trip Operations (Trip Book &amp; Dispatch)</h2>
+  <p>Open <strong>Trip Book &amp; Dispatch</strong> to manage the full lifecycle of every trip.</p>
+
+  <h3>3.1 Creating a New Trip</h3>
+  <ol>
+    <li>Click <strong>+ New Trip</strong>.</li>
+    <li><em>Optional (ULIP):</em> Enter a 12-digit E-Way Bill number in <strong>⚡ Auto-Fill from ULIP E-Way Bill</strong> and click <strong>Fetch EWB</strong> to pre-fill Origin, Destination, Client, Vehicle, Weight, and Invoice No.</li>
+    <li>Verify <strong>Trip Date</strong>, <strong>Vehicle</strong>, <strong>Driver</strong>, <strong>Billing Party</strong>, <strong>Origin</strong>, <strong>Destination</strong>, and <strong>LR No</strong>.</li>
+    <li>Enter <strong>Start Meter / End Meter</strong> (or <strong>Trip KM</strong>), select <strong>Freight Mode</strong> (<code>FIXED</code>, <code>PER_TON</code>, or <code>PER_KM</code>), and enter <strong>Fuel Liters / Cost</strong> and <strong>Market Veh Rent</strong> (if hired).</li>
+    <li>Click <strong>Save Trip</strong>.</li>
+  </ol>
+
+  <h3>3.2 Multi-Drop / Dealer LRs, Return Loads &amp; Expenses</h3>
+  <p>Click the <strong>Eye icon (👁️)</strong> on any trip row to manage:</p>
+  <ul>
+    <li><strong>Multi-Drop / Dealer LRs (Same Trip):</strong> <strong>Drop #1 (Primary)</strong> is the main trip. Use <strong>+ Add Drop</strong> to add <code>Drop #2</code>, <code>Drop #3</code>, etc. (for multiple dealers/depots on one truck, with automatic <code>Wt × Rate/MT</code> calculation).</li>
+    <li><strong>Return Trip Loads:</strong> Add return cargo under <strong>+ Add Return</strong> so outbound and return revenue combine in Trip &amp; Vehicle P&amp;L.</li>
+    <li><strong>Trip Expenses &amp; FASTag Sync:</strong> Add tolls, border, driver fix, or mechanical expenses manually, or click <strong>⚡ Sync FASTag Tolls (ULIP)</strong> to auto-import toll plaza deductions.</li>
+  </ul>
+
+  <h3>3.3 Status Updates, POD Receipt Upload &amp; Trip Locking</h3>
+  <ul>
+    <li><strong>Change Trip Status:</strong> Click directly on the status pill (e.g., <code>IN_TRANSIT</code>) in the <strong>STATUS</strong> column to switch to <code>COMPLETED</code>, <code>BILLED</code>, or <code>SETTLED</code>.</li>
+    <li><strong>POD Status &amp; Receipt Upload:</strong> Click <code>Pending / POD ✓</code> to toggle POD status, or click the <strong>Upload icon (⬆️)</strong> next to it to attach a POD image/PDF scan (adds a <strong>View</strong> link and marks POD received).</li>
+    <li><strong>Lock Trip (🔒):</strong> Click the Lock icon on settled trips to prevent accidental edits or deletion (unlock password: <code>1234</code>).</li>
+    <li><strong>Filter Trips:</strong> Use the <strong>Month</strong> picker, <strong>From/To Date</strong>, <strong>Status</strong>, and <strong>Search</strong> bar to locate any trip.</li>
+  </ul>
+
+  <div class="page-break"></div>
+
+  <h2>4. Step 3 — Printable LR / Bilty &amp; GST Invoicing</h2>
+
+  <h3>4.1 Printing an LR / Bilty (Consignment Note)</h3>
+  <ol>
+    <li>Click the <strong>LR</strong> button (printer icon) on any trip row in <strong>Trip Book &amp; Dispatch</strong>.</li>
+    <li>Choose Copy Type (<code>CONSIGNOR</code>, <code>CONSIGNEE</code>, <code>DRIVER</code>, or <code>OFFICE COPY</code>), Freight Basis (<code>TBB</code>, <code>TO PAY</code>, <code>PAID</code>), and E-Way Bill No.</li>
+    <li>Uncheck <strong>Show Freight Amt</strong> if printing a Driver/Consignee copy without rates, then click <strong>Print / Save Bilty PDF</strong>.</li>
+  </ol>
+
+  <h3>4.2 Single-Trip &amp; Consolidated Multi-Trip GST Invoices</h3>
+  <ul>
+    <li><strong>Single-Trip Invoice:</strong> Click the green <strong>Inv</strong> button on any trip row. Choose <code>CGST + SGST</code> or <code>IGST</code>, GST Rate (<code>0%</code>, <code>5%</code>, <code>12%</code>, <code>18%</code>), optional Overload/Discount, and click <strong>Print / Save PDF</strong>.</li>
+    <li><strong>Consolidated Monthly Invoice:</strong> Open <strong>Sale Book &amp; Billing</strong>, select a Client, check multiple trips to bill together, and click <strong>Generate Consolidated Invoice</strong> (auto-marks trips as <code>BILLED</code>). Click <strong>Export Sale Book (.xlsx)</strong> anytime for GSTR-1 reconciliation.</li>
+  </ul>
+
+  <h2>5. Step 4 — Driver Khata &amp; Double-Entry Ledger</h2>
+  <ul>
+    <li><strong>Driver Khata:</strong> Record cash/diesel advances given (<code>Dr</code>) and expense bills settled (<code>Cr</code>) to view each driver's closing balance (<code>RECOVERABLE</code> / <code>PAYABLE</code> / <code>SETTLED</code>).</li>
+    <li><strong>Ledger &amp; Entrybook:</strong> Post client receipts and transporter payments. Check <strong>Also add to Trip Received Amt</strong> when linking a trip receipt. View live Closing Balances (<code>DR / CR</code>) under <strong>Ledger Accounts</strong>.</li>
+  </ul>
+
+  <h2>6. Step 5 — Fleet Compliance, Vehicle Doc Profile &amp; Stock</h2>
+  <p>Open <strong>Fleet, Docs &amp; Stock</strong> to manage 5 tabs:</p>
+  <ul>
+    <li><strong>Documents:</strong> View/add all expiry documents across the fleet, or click <strong>⚡ Vahan</strong> to auto-sync.</li>
+    <li><strong>Vehicle Doc Profile:</strong> Select any vehicle from the dropdown to see a 6-card compliance checklist (<code>RC</code>, <code>FITNESS</code>, <code>INSURANCE</code>, <code>PERMIT</code>, <code>POLLUTION</code>, <code>ROAD_TAX</code>) and all recorded documents for that truck, with a <strong>⚡ Sync All from Vahan (ULIP)</strong> button.</li>
+    <li><strong>Maintenance:</strong> Log workshop job-work bills (auto-included in Vehicle P&amp;L and Company Balance Sheet).</li>
+    <li><strong>Tyre Stock &amp; Consumables Stock:</strong> Track tyre inward/outward with Run KM, plus AdBlue/DEF, Engine Oil, and Spare Parts balances.</li>
+  </ul>
+
+  <div class="page-break"></div>
+
+  <h2>7. Step 6 — ULIP Integration Hub (Own + Market Vehicles)</h2>
+  <p>Open <strong>ULIP Compliance &amp; Sync</strong> to configure and run all 5 DPIIT ULIP APIs (works in <code>SANDBOX</code> mode out of the box, or switch to <code>LIVE</code> with your ULIP username &amp; password):</p>
+  <ol>
+    <li><strong>Vahan Vehicle Compliance:</strong> Verify RC &amp; Blacklist status and auto-sync all 6 document types into Fleet Documents.</li>
+    <li><strong>Sarathi Driver DL Verification:</strong> Verify DL validity, HTV class, and Hazmat endorsement by License No + DOB.</li>
+    <li><strong>FASTag Toll Sync:</strong> Pull toll plaza crossings for any trip and auto-post into Trip Expenses.</li>
+    <li><strong>E-Way Bill &amp; Part-B Update:</strong> Fetch EWB details and update Part-B vehicle numbers on transshipment.</li>
+    <li><strong>e-Challan Fine Tracker:</strong> Fetch traffic challans for Own or Market vehicles. In the <strong>ACTION</strong> column, click <strong>Pay Online ↗</strong> (opens Parivahan e-Challan portal), <strong>Mark Paid</strong>, or <strong>Recover in Driver Khata</strong>.</li>
+  </ol>
+
+  <h2>8. Step 7 — Profit &amp; Loss Analytics &amp; Excel (.xlsx) Reports</h2>
+  <p>Open <strong>Profit &amp; Loss Analytics</strong> to view 6 financial reports with custom <strong>From/To Date</strong> &amp; quick period buttons (<code>Dec 2026</code>, <code>Nov 2026</code>, <code>FY 26-27</code>, <code>All Time</code>):</p>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:27%;">Report Tab</th>
+        <th>Details &amp; Capabilities</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Trip-wise P&amp;L</strong></td><td>Click any trip row to open the <em>Complete Trip P&amp;L</em> modal (Fuel Avg KM/L, Rev/KM, Cost/KM, Multi-Drop &amp; Return loads, itemized expenses).</td></tr>
+      <tr><td><strong>Vehicle-wise P&amp;L</strong></td><td>Net profit per truck after Fuel, Trip Expenses, Workshop Maintenance, and Market Rent, plus Avg KM/L.</td></tr>
+      <tr><td><strong>Client-wise P&amp;L</strong></td><td>Net billed, received, pending receivables, direct costs, and net profit per client.</td></tr>
+      <tr><td><strong>Route-wise P&amp;L</strong></td><td>Corridor profitability (<code>Origin → Destination</code>) with Avg KM, Avg Revenue, and Avg Profit/Trip.</td></tr>
+      <tr><td><strong>Balance Sheet &amp; P&amp;L</strong></td><td>Company-wide Gross Profit, Indirect Overhead, Net Profit, Receivables, Payables, and Cash/Bank balances.</td></tr>
+      <tr><td><strong>Receivables &amp; Payables Ageing</strong></td><td>Pending Client bills and Market Transporter payables bucketed into <code>0–30</code>, <code>31–60</code>, <code>61–90</code>, and <code>90+</code> days.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="formula">
+    <strong>Core Formulas:</strong><br/>
+    Net Trip Revenue = (Outbound + Multi-Drop + Return Freight + Holding) − (Shortage + Deductions)<br/>
+    Net Trip Profit = Net Trip Revenue − (Fuel Cost + Trip Expenses + Market Vehicle Rent)<br/>
+    Fuel Mileage (KM/L) = Trip KM ÷ Fuel Liters
+  </div>
+
+  <p>
+    Click <strong>Export Excel (.xlsx)</strong> on any tab to download a formatted Excel workbook displaying the <strong>Selected Duration</strong>, frozen dark-slate headers, <code>₹#,##0</code> currency formatting, highlighted totals, and the audit disclaimer footer.
+  </p>
+
+  <h2>9. Backup &amp; External AI / GPS / ERP Integration</h2>
+  <ul>
+    <li><strong>1-Click Backup:</strong> Go to <strong>Admin &amp; Backup → Download Backup (.db)</strong> to save a full copy of <code>tms.db</code>.</li>
+    <li><strong>REST API Integration:</strong> External GPS, fuel sensor, ULIP, or plant ERP software can push trip KM and fuel telemetry directly via <code>POST /api/trips</code> and <code>PUT /api/trips/:id</code> on <code>http://localhost:4000/api/...</code>.</li>
+  </ul>
+
+  <div class="footer-note">
+    TransSoft Pro — Enterprise Transport Management &amp; P&amp;L System • Final Client Operations Manual
+  </div>
+
+</body>
+</html>
